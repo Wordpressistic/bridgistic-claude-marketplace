@@ -7,15 +7,15 @@
 # anything outside the "bridgistic" server entry, and never phones home.
 #
 # Usage:
-#   ./install-macos-linux.sh /absolute/path/to/mcp-server/dist/index.js
+#   ./install-macos-linux.sh /absolute/path/to/plugins/bridgistic/server/index.js
 #
 set -euo pipefail
 
 SERVER_JS="${1:-}"
 
 if [ -z "$SERVER_JS" ]; then
-  echo "Usage: $0 /absolute/path/to/mcp-server/dist/index.js"
-  echo "Tip: from the repo root that path is \$(pwd)/mcp-server/dist/index.js"
+  echo "Usage: $0 /absolute/path/to/plugins/bridgistic/server/index.js"
+  echo "Tip: from the repo root that path is \$(pwd)/plugins/bridgistic/server/index.js"
   exit 1
 fi
 
@@ -32,7 +32,7 @@ fi
 
 if [ ! -f "$SERVER_JS" ]; then
   echo "ERROR: MCP server not found at: $SERVER_JS"
-  echo "Build it first: from the repo root run 'npm run build'."
+  echo "Use the bundled server in plugins/bridgistic/server/index.js from a complete marketplace checkout."
   exit 1
 fi
 
@@ -78,7 +78,7 @@ EOF
 echo ""
 echo "Done. Next steps:"
 echo "  1. Open the config and fill in your real site URL, key ID and secret"
-echo "     (generate them in WP Admin -> Bridgistic -> Claude Setup):"
+echo "     (generate them in WP Admin -> Bridgistic -> AI / MCP Connections):"
 echo "       $CONFIG_FILE"
 echo "  2. Restart Claude Desktop."
 echo "  3. Ask Claude: 'run bridgistic_get_site_info' to verify the connection."

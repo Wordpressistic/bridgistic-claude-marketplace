@@ -13,14 +13,14 @@
 
 <p align="center">
   <a href="https://bridgistic.app">Website</a> ·
-  <a href="https://github.com/Wordpressistic/bridgistic-claude-marketplace/releases/latest">Download</a> ·
+  <a href="https://github.com/Wordpressistic/bridgistic-claude-marketplace/releases/latest">Marketplace releases</a> ·
   <a href="https://github.com/Wordpressistic/bridgistic/blob/main/docs/CONNECT_BRIDGISTIC.md">Connection guide</a> ·
   <a href="https://github.com/Wordpressistic/bridgistic">Source repository</a>
 </p>
 
 ---
 
-This is the **official marketplace listing repository** for [Bridgistic](https://bridgistic.app). It holds the Claude Code plugin marketplace listing that `/plugin marketplace add Wordpressistic/bridgistic-claude-marketplace` installs from. Each listing sync here is a version snap of [Wordpressistic/bridgistic](https://github.com/Wordpressistic/bridgistic), the source repository of the WordPress plugin.
+This is the **official marketplace listing repository** for [Bridgistic](https://bridgistic.app). Use `/plugin marketplace add Wordpressistic/bridgistic-claude-marketplace` to register it in Claude Code. The Claude Code distribution here is maintained alongside [Wordpressistic/bridgistic](https://github.com/Wordpressistic/bridgistic), the source repository of the WordPress plugin.
 
 > Development, issues and pull requests live in **[Wordpressistic/bridgistic](https://github.com/Wordpressistic/bridgistic)**.
 
@@ -28,9 +28,19 @@ This is the **official marketplace listing repository** for [Bridgistic](https:/
 
 Bridgistic lets Claude, ChatGPT, OpenAI Codex, Gemini CLI or any other MCP client work on a WordPress site without an administrator password. You install the free WordPress plugin and create a least-privilege key. Every request is HMAC-signed and checked against that key's scopes. Destructive operations can be dry-run, held for your approval and snapshotted first, and every request is recorded in the audit log. The MCP server provides 54 tools for posts, media, users, plugins, options, files, the database, WooCommerce, playbooks, schedules and snapshots.
 
+## Choose the right package
+
+| Component | Verified public version | Where to install |
+| --- | --- | --- |
+| WordPress plugin | v1.5.15 | [Download the latest WordPress plugin ZIP](https://github.com/Wordpressistic/bridgistic/releases/latest); install it on your WordPress site. |
+| Claude Code plugin | v1.5.15 | Add this marketplace and install `bridgistic@bridgistic-marketplace`. |
+| Claude Desktop extension | v1.5.9 embedded in the v1.5.11 release asset | [Download the pinned Desktop bundle](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb). |
+
+The bundled MCP server is a separate component: its offline handshake reports v1.5.4, matching the server in the canonical v1.5.15 Claude package. These components are versioned separately. The v1.5.15 WordPress release does not include a Desktop bundle; use the pinned download until a newer bundle is published.
+
 ## Install
 
-**First, the WordPress plugin.** Download the `bridgistic-wordpress-plugin-<version>.zip` asset from the [latest release](https://github.com/Wordpressistic/bridgistic/releases/latest) or from [bridgistic.app](https://bridgistic.app). Upload it under **Plugins → Add New → Upload Plugin** and activate it. Then create a **Read-only** key under **Bridgistic → AI / MCP Connections**.
+**First, the WordPress plugin.** Download the `bridgistic-wordpress-plugin.zip` asset from the [latest release](https://github.com/Wordpressistic/bridgistic/releases/latest) or from [bridgistic.app](https://bridgistic.app). Upload it under **Plugins → Add New → Upload Plugin** and activate it. Then create a **Read-only** key under **Bridgistic → AI / MCP Connections**.
 
 **Claude Desktop (one-click, no Node.js).** Download [`bridgistic.mcpb`](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb) from the v1.5.11 release and double-click it. The desktop bundle manifest reports v1.5.9. When prompted, enter your site URL, Key ID and Secret.
 
@@ -56,13 +66,17 @@ Verify any client by asking it to run `bridgistic_get_site_info`.
 
 ## Free and Pro
 
-The plugin and MCP server are free and open source. Bridgistic Pro is available on [bridgistic.app](https://bridgistic.app) as a $49.99 Lifetime Deal welcome offer (1 license, 1 site; until 31 December 2026, 100 licenses only), or for $12/month or $99/year (1 license, 5 sites), billed through Paddle. See the site for current pricing and terms.
+The WordPress plugin, local MCP server and Claude Code installation are free and open source. The current Bridgistic Pro subscription is **$12/month or $99/year** for one license covering **three sites**, with checkout through **Stripe**. See the [official pricing page](https://bridgistic.app/#pricing) and [feature guide](https://bridgistic.app/features) for the current terms and shipped entitlements.
+
+## Maintainer validation
+
+From this repository, run `node --test scripts/marketplace.test.mjs`. This checks the listing and plugin manifests, the bundled server path, the documented install commands, and an offline MCP handshake and tool listing. Full WordPress, cloud and packaging verification belongs in the canonical source repository.
 
 ## Support and security
 
 - Questions and bugs: [Wordpressistic/bridgistic issues](https://github.com/Wordpressistic/bridgistic/issues)
 - Security reports: **hello@insightistic.com** (see [SECURITY.md](SECURITY.md)); please don't open public issues for them
-- Purchases and refunds: support@wpistic.com
+- Purchases and refunds: [Bridgistic support](https://bridgistic.app/support)
 
 ## License
 
