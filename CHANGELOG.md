@@ -8,6 +8,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ### Fixed
 
 - Point the Claude Desktop download to the release that contains the extension.
+- Align the public marketplace, bundled installer paths, and subscription documentation with the canonical WordPress distribution.
+- Validate the actual Claude Code listing and bundled MCP server offline; remove the inherited deployment workflow from this listing-only repository.
 
 ## [1.5.15] — 2026-11-13
 

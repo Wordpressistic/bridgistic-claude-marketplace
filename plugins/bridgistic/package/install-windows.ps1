@@ -5,7 +5,7 @@
 # "bridgistic" server entry, and never phones home.
 #
 # Usage (PowerShell):
-#   .\install-windows.ps1 -ServerJs "C:\path\to\bridgistic\mcp-server\dist\index.js"
+#   .\install-windows.ps1 -ServerJs "C:\path\to\bridgistic\plugins\bridgistic\server\index.js"
 
 param(
     [Parameter(Mandatory = $true)]
@@ -26,7 +26,7 @@ if ($nodeMajor -lt 20) {
 }
 
 if (-not (Test-Path $ServerJs)) {
-    Write-Error "MCP server not found at: $ServerJs`nBuild it first: from the repo root run 'npm run build'."
+    Write-Error "MCP server not found at: $ServerJs`nUse the bundled server in plugins/bridgistic/server/index.js from a complete marketplace checkout."
 }
 
 # --- Locate Claude Desktop config ---------------------------------------------
@@ -76,7 +76,7 @@ Write-Host "Wrote $configFile"
 Write-Host ""
 Write-Host "Done. Next steps:"
 Write-Host "  1. Open the config and fill in your real site URL, key ID and secret"
-Write-Host "     (generate them in WP Admin -> Bridgistic -> Claude Setup):"
+Write-Host "     (generate them in WP Admin -> Bridgistic -> AI / MCP Connections):"
 Write-Host "       $configFile"
 Write-Host "  2. Restart Claude Desktop."
 Write-Host "  3. Ask Claude: 'run bridgistic_get_site_info' to verify the connection."

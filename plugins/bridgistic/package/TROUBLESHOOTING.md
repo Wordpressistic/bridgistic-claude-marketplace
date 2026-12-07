@@ -11,7 +11,7 @@ Work through these in order. Each section lists the symptom, the likely cause, a
 **Check the server path.** The `args` path in your config must point at a file that actually exists. Test it directly:
 
 ```bash
-node /absolute/path/to/mcp-server/dist/index.js
+node /absolute/path/to/plugins/bridgistic/server/index.js
 ```
 
 You should see `bridgistic-mcp-server ... running on stdio` on stderr. If you see `Cannot find module`, the server isn't built — run `npm run build` at the repo root, or use the pre-built bundle at `plugins/bridgistic/server/index.js` instead.
@@ -48,7 +48,7 @@ The error code from the WordPress plugin tells you exactly what failed:
 |---|---|---|
 | `bridgistic_auth_missing` | Signed headers never arrived | A proxy/WAF is stripping `X-Bridgistic-*` headers — see §5 |
 | `bridgistic_auth_stale` | Timestamp outside the ±300s window | Fix the clock on your computer **or** the server (enable NTP). The Health Check page shows server time drift. |
-| `bridgistic_auth_key` | Unknown or disabled key | The key was revoked or you copied the wrong `key_id`. Generate a fresh key in **Bridgistic → Claude Setup**. |
+| `bridgistic_auth_key` | Unknown or disabled key | The key was revoked or you copied the wrong `key_id`. Generate a fresh key in **Bridgistic → AI / MCP Connections**. |
 | `bridgistic_auth_ip` | Source IP not in the key's allowlist | Edit the key's IP allowlist, or mint a key without one. |
 | `bridgistic_auth_signature` | Signature mismatch | The secret is wrong (typo, stale copy, or extra whitespace). Rotate the key and paste the new secret carefully. |
 | `bridgistic_auth_replay` | Nonce already used | Almost always a retried request through a caching proxy. Try again; if persistent, exclude the REST API from page caching. |
