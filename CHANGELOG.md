@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-10
+
+### Synced
+
+- Prepared official marketplace metadata for the Bridgistic WordPress 1.6.0 candidate.
+- The bundled MCP runtime remains independently versioned and unchanged.
+
 ### Fixed
 
 - Point the Claude Desktop download to the release that contains the extension.

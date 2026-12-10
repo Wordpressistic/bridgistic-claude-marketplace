@@ -12,7 +12,7 @@ const entry = marketplace.plugins.find(({name}) => name === 'bridgistic');
 const pluginRoot = path.resolve(root, entry.source);
 const plugin = json(path.join(entry.source, '.claude-plugin/plugin.json'));
 const mcp = json(path.join(entry.source, plugin.mcpServers)).mcpServers.bridgistic;
-const bundledServer = mcp.args[0].replace('${CLAUDE_PLUGIN_ROOT}', pluginRoot);
+const bundledServer = path.resolve(pluginRoot, mcp.args[0].replace('${CLAUDE_PLUGIN_ROOT}/', ''));
 
 test('the official listing and packaged Claude Code plugin agree', () => {
   assert.equal(marketplace.name, 'bridgistic-marketplace');
