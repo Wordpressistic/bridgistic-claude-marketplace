@@ -71,3 +71,10 @@ test('the packaged server handshakes and lists WordPress tools offline', () => {
   assert.ok(tools.some(({name}) => name === 'bridgistic_get_site_info'));
   assert.ok(tools.some(({name}) => name === 'bridgistic_list_sites'));
 });
+
+test('current acquisition copy is monthly-only and keeps legacy terms', () => {
+  const readme = readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.match(readme, /New Bridgistic Pro subscriptions are \*\*\$12\/month\*\*/);
+  assert.match(readme, /Existing yearly and lifetime licenses keep their current terms and entitlements/);
+  assert.doesNotMatch(readme, /\$99\/year|Paddle|\$49\.99/);
+});

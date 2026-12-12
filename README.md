@@ -66,7 +66,7 @@ Verify any client by asking it to run `bridgistic_get_site_info`.
 
 ## Free and Pro
 
-The WordPress plugin, local MCP server and Claude Code installation are free and open source. The current Bridgistic Pro subscription is **$12/month or $99/year** for one license covering **three sites**, with checkout through **Stripe**. See the [official pricing page](https://bridgistic.app/#pricing) and [feature guide](https://bridgistic.app/features) for the current terms and shipped entitlements.
+The WordPress plugin, local MCP server and Claude Code installation are free and open source. New Bridgistic Pro subscriptions are **$12/month** for one license covering **three sites**, with checkout through **Stripe**. Existing yearly and lifetime licenses keep their current terms and entitlements. See the [official pricing page](https://bridgistic.app/#pricing) and [feature guide](https://bridgistic.app/features) for the current terms and shipped entitlements.
 
 ## Maintainer validation
 
