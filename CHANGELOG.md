@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+## [1.6.1] — 2026-12-15
+
+### Synced
+
+- Sync the Claude Code listing and plugin manifest to the WordPress 1.6.1 release candidate.
+- Keep the bundled MCP server at its independently verified v1.5.4 runtime version.
+
+### Changed
+
+- Publish the Free plugin limits: 1,000 signed requests per site per UTC month, 30-day audit retention and 20 manual snapshots.
+- Clarify that AppSumo Cloud MCP is a separate offer, with optional WordPress tools and tier-based audit and snapshot limits.
+- Use support@bridgistic.app for product support and GitHub private reporting for security issues.
+
 ## [1.6.0] — 2026-12-10
 
 ### Synced

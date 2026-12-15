@@ -2,7 +2,7 @@
   <a href="https://bridgistic.app"><img src="https://bridgistic.app/assets/bridgistic-logo.png" alt="Bridgistic" width="420"></a>
 </p>
 
-<p align="center"><strong>Bridgistic for Claude and MCP marketplaces: safe AI control for WordPress, with scoped keys, signed requests, human approvals, snapshots and a full audit trail.</strong></p>
+<p align="center"><strong>Bridgistic for Claude and MCP clients: scoped WordPress access with signed requests, human approvals, snapshots and retained audit history.</strong></p>
 
 <p align="center">
   <a href="https://github.com/Wordpressistic/bridgistic-claude-marketplace/releases/latest"><img src="https://img.shields.io/github/v/release/Wordpressistic/bridgistic-claude-marketplace?label=release&color=2563eb" alt="Latest release"></a>
@@ -26,17 +26,17 @@ This is the **official marketplace listing repository** for [Bridgistic](https:/
 
 ## What Bridgistic does
 
-Bridgistic lets Claude, ChatGPT, OpenAI Codex, Gemini CLI or any other MCP client work on a WordPress site without an administrator password. You install the free WordPress plugin and create a least-privilege key. Every request is HMAC-signed and checked against that key's scopes. Destructive operations can be dry-run, held for your approval and snapshotted first, and every request is recorded in the audit log. The MCP server provides 54 tools for posts, media, users, plugins, options, files, the database, WooCommerce, playbooks, schedules and snapshots.
+Bridgistic lets compatible MCP clients work on a WordPress site without an administrator password. Install the free WordPress plugin and create a least-privilege key. Every request is HMAC-signed and checked against that key's scopes. Supported destructive operations can be dry-run, held for approval and snapshotted first. The retained audit log records requests. The MCP server provides 54 tools for posts, media, users, plugins, options, files, the database, WooCommerce, playbooks, schedules and snapshots.
 
 ## Choose the right package
 
 | Component | Verified public version | Where to install |
 | --- | --- | --- |
-| WordPress plugin | v1.5.15 | [Download the latest WordPress plugin ZIP](https://github.com/Wordpressistic/bridgistic/releases/latest); install it on your WordPress site. |
-| Claude Code plugin | v1.5.15 | Add this marketplace and install `bridgistic@bridgistic-marketplace`. |
+| WordPress plugin | v1.6.1 | [Download the latest WordPress plugin ZIP](https://github.com/Wordpressistic/bridgistic/releases/latest); install it on your WordPress site. |
+| Claude Code plugin | v1.6.1 | Add this marketplace and install `bridgistic@bridgistic-marketplace`. |
 | Claude Desktop extension | v1.5.9 embedded in the v1.5.11 release asset | [Download the pinned Desktop bundle](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb). |
 
-The bundled MCP server is a separate component: its offline handshake reports v1.5.4, matching the server in the canonical v1.5.15 Claude package. These components are versioned separately. The v1.5.15 WordPress release does not include a Desktop bundle; use the pinned download until a newer bundle is published.
+The bundled MCP server is a separate component: its offline handshake reports v1.5.4. The WordPress and Claude Code plugin version is v1.6.1; the server runtime keeps its independently verified version. The latest published Claude Desktop bundle remains v1.5.11 (manifest v1.5.9) and is a separate release.
 
 ## Install
 
@@ -64,9 +64,9 @@ Verify any client by asking it to run `bridgistic_get_site_info`.
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`bridgistic-marketplace`) |
 | [`plugins/bridgistic`](plugins/bridgistic) | Claude Code plugin: bundled MCP server, example configs and install scripts |
 
-## Free and Pro
+## Free, Pro and AppSumo
 
-The WordPress plugin, local MCP server and Claude Code installation are free and open source. New Bridgistic Pro subscriptions are **$12/month** for one license covering **three sites**, with checkout through **Stripe**. Existing yearly and lifetime licenses keep their current terms and entitlements. See the [official pricing page](https://bridgistic.app/#pricing) and [feature guide](https://bridgistic.app/features) for the current terms and shipped entitlements.
+The WordPress plugin, local MCP server and Claude Code installation are free and open source. The free WordPress plugin includes **1,000 signed requests per site each UTC month**, **30 days of audit history**, and up to **20 manual snapshots** per site. New Bridgistic Pro subscriptions are **$12/month** for one license covering **three sites**, with checkout through **Stripe**. Existing yearly and lifetime licenses keep their current terms and entitlements. The AppSumo Cloud MCP offer is listed separately on AppSumo; its optional WordPress connector includes 90-day audit history and tier-based manual snapshot caps. See the [official pricing page](https://bridgistic.app/#pricing) and [feature guide](https://bridgistic.app/features) for current direct plans.
 
 ## Maintainer validation
 
@@ -75,8 +75,8 @@ From this repository, run `node --test scripts/marketplace.test.mjs`. This check
 ## Support and security
 
 - Questions and bugs: [Wordpressistic/bridgistic issues](https://github.com/Wordpressistic/bridgistic/issues)
-- Security reports: **hello@insightistic.com** (see [SECURITY.md](SECURITY.md)); please don't open public issues for them
-- Purchases and refunds: [Bridgistic support](https://bridgistic.app/support)
+- Security reports: use GitHub's private vulnerability reporting (see [SECURITY.md](SECURITY.md)); please don't open public issues for them
+- Purchases, licenses and product support: [support@bridgistic.app](mailto:support@bridgistic.app) or the [support page](https://bridgistic.app/support)
 
 ## License
 
