@@ -1,16 +1,16 @@
 {
   "name": "bridgistic-marketplace",
-  "description": "Claude Code marketplace for Bridgistic, a free WordPress MCP connector for safely connecting Claude to WordPress websites.",
+  "description": "Claude Code marketplace for Bridgistic, a scoped WordPress MCP connector with signed requests, approvals, snapshots and audit history.",
   "owner": {
     "name": "WordPressistic",
-    "email": "support@wordpressistic.com"
+    "email": "support@bridgistic.app"
   },
   "plugins": [
     {
       "name": "bridgistic",
       "source": "./plugins/bridgistic",
       "description": "Connect Claude Code to WordPress through the Bridgistic MCP server.",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "author": {
         "name": "WordPressistic"
       }

@@ -18,6 +18,8 @@ test('the official listing and packaged Claude Code plugin agree', () => {
   assert.equal(marketplace.name, 'bridgistic-marketplace');
   assert.equal(entry.source, './plugins/bridgistic');
   assert.equal(plugin.name, entry.name);
+  assert.equal(plugin.version, '1.6.1');
+  assert.equal(entry.version, '1.6.1');
   assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
   assert.equal(plugin.version, entry.version);
   assert.equal(mcp.command, 'node');
@@ -68,6 +70,7 @@ test('the packaged server handshakes and lists WordPress tools offline', () => {
   assert.match(server.version, /^\d+\.\d+\.\d+$/);
   const tools = replies.find(({id}) => id === 2)?.result?.tools;
   assert.ok(Array.isArray(tools));
+  assert.equal(tools.length, 54);
   assert.ok(tools.some(({name}) => name === 'bridgistic_get_site_info'));
   assert.ok(tools.some(({name}) => name === 'bridgistic_list_sites'));
 });
@@ -77,4 +80,8 @@ test('current acquisition copy is monthly-only and keeps legacy terms', () => {
   assert.match(readme, /New Bridgistic Pro subscriptions are \*\*\$12\/month\*\*/);
   assert.match(readme, /Existing yearly and lifetime licenses keep their current terms and entitlements/);
   assert.doesNotMatch(readme, /\$99\/year|Paddle|\$49\.99/);
+  assert.match(readme, /1,000 signed requests per site each UTC month/);
+  assert.match(readme, /30 days of audit history/);
+  assert.match(readme, /20 manual snapshots/);
+  assert.match(readme, /support@bridgistic\.app/);
 });
