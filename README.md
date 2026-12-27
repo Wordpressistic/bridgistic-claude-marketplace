@@ -34,9 +34,10 @@ Bridgistic lets compatible MCP clients work on a WordPress site without an admin
 | --- | --- | --- |
 | WordPress plugin | v1.6.1 | [Download the latest WordPress plugin ZIP](https://github.com/Wordpressistic/bridgistic/releases/latest); install it on your WordPress site. |
 | Claude Code plugin | v1.6.1 | Add this marketplace and install `bridgistic@bridgistic-marketplace`. |
+| MCP server on npm | v1.6.1 | Run [`bridgistic-mcp-server@1.6.1`](https://www.npmjs.com/package/bridgistic-mcp-server/v/1.6.1) with your WordPress connection. |
 | Claude Desktop extension | v1.5.9 embedded in the v1.5.11 release asset | [Download the pinned Desktop bundle](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb). |
 
-The bundled MCP server is a separate component: its offline handshake reports v1.5.4. The WordPress and Claude Code plugin version is v1.6.1; the server runtime keeps its independently verified version. The latest published Claude Desktop bundle remains v1.5.11 (manifest v1.5.9) and is a separate release.
+The WordPress plugin, Claude Code plugin and MCP server are aligned at v1.6.1. The Claude Desktop bundle remains a separate release: v1.5.11 (manifest v1.5.9).
 
 ## Install
 
@@ -53,7 +54,7 @@ The bundled MCP server is a separate component: its offline handshake reports v1
 
 Then set `BRIDGISTIC_SITE_URL`, `BRIDGISTIC_KEY_ID` and `BRIDGISTIC_KEY_SECRET` in your environment.
 
-**Other MCP clients.** Run `npx -y bridgistic-mcp-server` with the same three environment variables. Remote-only clients such as ChatGPT can connect through Bridgistic Cloud (public beta) from **WP Admin → Bridgistic → Bridgistic Cloud**.
+**Other MCP clients.** Run `npx -y bridgistic-mcp-server@1.6.1` with the same three environment variables. Remote-only clients such as ChatGPT can connect through Bridgistic Cloud (public beta) from **WP Admin → Bridgistic → Bridgistic Cloud**.
 
 Verify any client by asking it to run `bridgistic_get_site_info`.
 
