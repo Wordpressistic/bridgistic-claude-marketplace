@@ -7,10 +7,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [1.6.1] — 2026-12-15
 
-### Synced
+### Synced — 2026-12-27
 
 - Sync the Claude Code listing and plugin manifest to the WordPress 1.6.1 release candidate.
-- Keep the bundled MCP server at its independently verified v1.5.4 runtime version.
+- Align the bundled MCP server handshake and npm package version at 1.6.1.
+- Refresh the MCP runtime dependencies, including the Zod security fix, while preserving all 54 tools.
 
 ### Changed
 
